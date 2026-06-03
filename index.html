@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PalCare TeleHealth — Cuadro de mando</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#2C2C2A;min-height:100vh;padding:24px 16px}
+.db{max-width:900px;margin:0 auto}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:8px}
+.top-bar h1{font-size:17px;font-weight:500;color:#2C2C2A}
+.top-bar span{font-size:12px;color:#5F5E5A}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.5rem}
+.kpi{background:#e8e7e2;border-radius:8px;padding:14px 16px}
+.kpi-label{font-size:11px;color:#5F5E5A;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.kpi-val{font-size:26px;font-weight:500;color:#2C2C2A;line-height:1}
+.kpi-sub{font-size:11px;color:#5F5E5A;margin-top:4px}
+.kpi-val.active{color:#1D9E75}
+.kpi-val.inactive{color:#D85A30}
+.section{margin-bottom:1.75rem}
+.section-title{font-size:13px;font-weight:500;color:#5F5E5A;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.charts-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.chart-card{background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:12px;padding:14px}
+.chart-card h3{font-size:13px;font-weight:500;color:#2C2C2A;margin-bottom:12px}
+.chart-full{background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:12px;padding:14px;margin-bottom:14px}
+.chart-full h3{font-size:13px;font-weight:500;color:#2C2C2A;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:11px;color:#5F5E5A}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.tab-bar{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{font-size:12px;padding:5px 12px;border-radius:20px;cursor:pointer;border:0.5px solid rgba(0,0,0,0.2);background:transparent;color:#5F5E5A;transition:all .15s}
+.tab.active{background:#e6f1fb;color:#185FA5;border-color:#185FA5}
+.alert-list{display:grid;gap:8px}
+.alert-item{display:flex;align-items:center;gap:12px;background:#f5f4f0;border-radius:8px;padding:10px 14px}
+.alert-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.alert-name{font-size:13px;font-weight:500;color:#2C2C2A}
+.alert-meta{font-size:11px;color:#5F5E5A;margin-top:2px}
+.badge{font-size:10px;padding:3px 8px;border-radius:10px;font-weight:500;margin-left:auto;flex-shrink:0}
+.badge-red{background:#FAECE7;color:#993C1D}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.progress-bar{height:6px;border-radius:3px;background:#e8e7e2;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:3px}
+.device-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.device-name{min-width:160px;color:#2C2C2A;font-size:12px}
+.device-count{min-width:30px;text-align:right;color:#5F5E5A;font-size:11px}
+.baja-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.baja-item{background:#f5f4f0;border-radius:8px;padding:10px;text-align:center}
+.baja-val{font-size:20px;font-weight:500;margin-bottom:2px}
+.baja-lbl{font-size:10px;color:#5F5E5A}
+.insight-box{background:#eaf3de;border-left:3px solid #1D9E75;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:14px;font-size:13px;color:#27500A;line-height:1.6}
+.insight-box strong{font-weight:500}
+footer{text-align:center;font-size:11px;color:#888780;padding:24px 0 8px}
+@media(max-width:520px){.charts-2{grid-template-columns:1fr}.baja-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="db">
+
+<div class="top-bar">
+  <div>
+    <h1><i class="ti ti-heart-rate-monitor" style="font-size:16px;vertical-align:-2px;margin-right:6px;color:#1D9E75"></i>PalCare TeleHealth — Cuadro de mando</h1>
+  </div>
+  <span><i class="ti ti-calendar" style="vertical-align:-1px;margin-right:4px"></i>02/06/2026 · 280 pacientes</span>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Total pacientes</div><div class="kpi-val">280</div><div class="kpi-sub">Base activa + inactivos</div></div>
+  <div class="kpi"><div class="kpi-label">Activos</div><div class="kpi-val active">203</div><div class="kpi-sub">72.5% del total</div></div>
+  <div class="kpi"><div class="kpi-label">Inactivos</div><div class="kpi-val inactive">73</div><div class="kpi-sub">26.1% del total</div></div>
+  <div class="kpi"><div class="kpi-label">Pendientes</div><div class="kpi-val" style="color:#BA7517">4</div><div class="kpi-sub">En proceso de alta</div></div>
+  <div class="kpi"><div class="kpi-label">SOS activaciones</div><div class="kpi-val">5.013</div><div class="kpi-sub">17,9 promedio / pac.</div></div>
+  <div class="kpi"><div class="kpi-label">Detec. caídas</div><div class="kpi-val">1.090</div><div class="kpi-sub">3,9 promedio / pac.</div></div>
+  <div class="kpi"><div class="kpi-label">Llamadas totales</div><div class="kpi-val">7.838</div><div class="kpi-sub">Recibidas + emitidas</div></div>
+</div>
+
+<div class="tab-bar" id="tabBar">
+  <button class="tab active" onclick="showTab('overview')">Visión general</button>
+  <button class="tab" onclick="showTab('operaciones')">Operaciones</button>
+  <button class="tab" onclick="showTab('alertas')">Pacientes críticos</button>
+  <button class="tab" onclick="showTab('bajas')">Análisis de bajas</button>
+</div>
+
+<!-- TAB OVERVIEW -->
+<div id="tab-overview">
+  <div class="insight-box"><strong>Perfil dominante:</strong> Mujer de 80-90 años, provincia de Buenos Aires, con pulsera asignada y plan Ps promo 1. El 61% de la cartera es femenina y el grupo etario 80-90 es el más numeroso (89 pacientes).</div>
+  <div class="charts-2">
+    <div class="chart-card">
+      <h3>Estado de pacientes</h3>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#1D9E75"></span>Activos (203)</span>
+        <span><span class="legend-dot" style="background:#D85A30"></span>Inactivos (73)</span>
+        <span><span class="legend-dot" style="background:#EF9F27"></span>Pendientes (4)</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px"><canvas id="chartEstado" role="img" aria-label="Estado de pacientes: 203 activos, 73 inactivos, 4 pendientes">203 activos, 73 inactivos, 4 pendientes.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Distribución por género</h3>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#534AB7"></span>Femenino (172)</span>
+        <span><span class="legend-dot" style="background:#378ADD"></span>Masculino (87)</span>
+        <span><span class="legend-dot" style="background:#888780"></span>Otro (1)</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px"><canvas id="chartGenero" role="img" aria-label="Género: 172 femenino, 87 masculino">172 femenino, 87 masculino, 1 otro.</canvas></div>
+    </div>
+  </div>
+  <div class="chart-full">
+    <h3>Distribución etaria</h3>
+    <div style="position:relative;width:100%;height:220px"><canvas id="chartEdad" role="img" aria-label="Distribución etaria de pacientes">Distribución etaria.</canvas></div>
+  </div>
+  <div class="chart-full">
+    <h3>Altas mensuales (Mar 2025 – Jun 2026)</h3>
+    <div style="position:relative;width:100%;height:200px"><canvas id="chartAltas" role="img" aria-label="Nuevas altas por mes">Altas mensuales.</canvas></div>
+  </div>
+  <div class="chart-full">
+    <h3>Pacientes por provincia</h3>
+    <div style="position:relative;width:100%;height:200px"><canvas id="chartProvincia" role="img" aria-label="Distribución por provincia">Distribución geográfica.</canvas></div>
+  </div>
+</div>
+
+<!-- TAB OPERACIONES -->
+<div id="tab-operaciones" style="display:none">
+  <div class="insight-box"><strong>Concentración de riesgo:</strong> El plan Ps promo 1 concentra el 63% de los SOS (3.174) y el 79% de las caídas detectadas (863). Un solo plan sostiene la mayor carga operativa del servicio.</div>
+  <div class="charts-2">
+    <div class="chart-card">
+      <h3>SOS activaciones vs detección caídas</h3>
+      <div style="position:relative;width:100%;height:220px"><canvas id="chartSosCaidas" role="img" aria-label="SOS vs caídas por plan">SOS y caídas por plan.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Llamadas recibidas vs emitidas</h3>
+      <div style="position:relative;width:100%;height:220px"><canvas id="chartLlamadas" role="img" aria-label="Llamadas por plan">Llamadas por plan.</canvas></div>
+    </div>
+  </div>
+  <div class="chart-full">
+    <h3>Dispositivos asignados</h3>
+    <div id="deviceList"></div>
+  </div>
+  <div class="chart-full">
+    <h3>Planes contratados</h3>
+    <div style="position:relative;width:100%;height:260px"><canvas id="chartPlanes" role="img" aria-label="Distribución por plan">Planes contratados.</canvas></div>
+  </div>
+</div>
+
+<!-- TAB ALERTAS -->
+<div id="tab-alertas" style="display:none">
+  <div class="insight-box"><strong>4 pacientes de alto riesgo</strong> concentran más de 1.000 activaciones SOS entre ellos. Se recomienda revisión clínica y ajuste de protocolo de atención domiciliaria urgente.</div>
+  <div class="section">
+    <div class="section-title"><i class="ti ti-alert-triangle" style="vertical-align:-1px;margin-right:4px"></i>Top pacientes por activaciones SOS</div>
+    <div class="alert-list" id="alertSOS"></div>
+  </div>
+  <div class="section" style="margin-top:1.25rem">
+    <div class="section-title"><i class="ti ti-run" style="vertical-align:-1px;margin-right:4px"></i>Top pacientes por detección de caídas</div>
+    <div class="alert-list" id="alertCaidas"></div>
+  </div>
+</div>
+
+<!-- TAB BAJAS -->
+<div id="tab-bajas" style="display:none">
+  <div class="insight-box"><strong>Oportunidad de retención:</strong> El 33% de las bajas (24 pacientes) responden a causas evitables: no uso del servicio (13) e insatisfacción (7). Un programa de onboarding y seguimiento podría recuperar estas bajas.</div>
+  <div class="chart-full">
+    <h3>Motivos de baja registrados (73 inactivos)</h3>
+    <div style="position:relative;width:100%;height:260px"><canvas id="chartBajas" role="img" aria-label="Motivos de baja">Motivos de baja.</canvas></div>
+  </div>
+  <div class="section" style="margin-top:1rem">
+    <div class="section-title">Resumen de causas</div>
+    <div class="baja-grid">
+      <div class="baja-item"><div class="baja-val" style="color:#D85A30">13</div><div class="baja-lbl">No utilizó el servicio</div></div>
+      <div class="baja-item"><div class="baja-val" style="color:#888780">11</div><div class="baja-lbl">Otro motivo</div></div>
+      <div class="baja-item"><div class="baja-val" style="color:#BA7517">7</div><div class="baja-lbl">Falta de pago</div></div>
+      <div class="baja-item"><div class="baja-val" style="color:#5F5E5A">7</div><div class="baja-lbl">Fallecimiento</div></div>
+      <div class="baja-item"><div class="baja-val" style="color:#993C1D">7</div><div class="baja-lbl">Insatisfacción</div></div>
+      <div class="baja-item"><div class="baja-val" style="color:#185FA5">5</div><div class="baja-lbl">Problemas técnicos</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>PalCare TeleHealth · Reporte al 02/06/2026 · Datos confidenciales</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showTab(name){
+  ['overview','operaciones','alertas','bajas'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=(t===name)?'block':'none';
+  });
+  document.querySelectorAll('#tabBar .tab').forEach((b,i)=>{
+    b.classList.toggle('active',['overview','operaciones','alertas','bajas'][i]===name);
+  });
+}
+
+const gridColor='rgba(0,0,0,0.06)';
+const textColor='#5F5E5A';
+const defs={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+
+new Chart(document.getElementById('chartEstado'),{
+  type:'doughnut',
+  data:{labels:['Activos','Inactivos','Pendientes'],datasets:[{data:[203,73,4],backgroundColor:['#1D9E75','#D85A30','#EF9F27'],borderWidth:0}]},
+  options:{...defs,cutout:'68%'}
+});
+
+new Chart(document.getElementById('chartGenero'),{
+  type:'doughnut',
+  data:{labels:['Femenino','Masculino','Otro'],datasets:[{data:[172,87,1],backgroundColor:['#534AB7','#378ADD','#888780'],borderWidth:0}]},
+  options:{...defs,cutout:'68%'}
+});
+
+new Chart(document.getElementById('chartEdad'),{
+  type:'bar',
+  data:{
+    labels:['<40','40-50','50-60','60-70','70-80','80-90','90+'],
+    datasets:[{label:'Pacientes',data:[21,13,31,50,61,89,14],backgroundColor:['#AFA9EC','#9FE1CB','#5DCAA5','#1D9E75','#0F6E56','#085041','#04342C'],borderWidth:0,borderRadius:4}]
+  },
+  options:{...defs,scales:{x:{ticks:{color:textColor,font:{size:11}},grid:{display:false},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}}}}
+});
+
+new Chart(document.getElementById('chartAltas'),{
+  type:'line',
+  data:{
+    labels:['Mar 25','May 25','Jun 25','Jul 25','Ago 25','Sep 25','Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26'],
+    datasets:[{label:'Altas',data:[57,2,5,25,27,17,26,9,13,25,16,12,10,13,2],borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.1)',tension:0.3,fill:true,pointRadius:3,pointBackgroundColor:'#378ADD',borderWidth:2}]
+  },
+  options:{...defs,scales:{x:{ticks:{color:textColor,font:{size:10},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}}}}
+});
+
+new Chart(document.getElementById('chartProvincia'),{
+  type:'bar',
+  data:{
+    labels:['Buenos Aires','CABA / Cap. Fed.','Santa Fe','Córdoba','Salta','Mendoza','Otras'],
+    datasets:[{label:'Pacientes',data:[135,44,11,5,2,1,8],backgroundColor:'#534AB7',borderWidth:0,borderRadius:4}]
+  },
+  options:{...defs,indexAxis:'y',scales:{x:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{display:false},border:{display:false}}}}
+});
+
+new Chart(document.getElementById('chartSosCaidas'),{
+  type:'bar',
+  data:{
+    labels:['Ps promo 1','TesterPSmrt','Cortesía PS','Palcare Smart','HA promo/PS','TesterHArt 2/PS'],
+    datasets:[
+      {label:'SOS activaciones',data:[3174,1094,106,86,60,63],backgroundColor:'#D85A30',borderWidth:0,borderRadius:3},
+      {label:'Detec. caídas',data:[863,80,30,26,29,35],backgroundColor:'#EF9F27',borderWidth:0,borderRadius:3}
+    ]
+  },
+  options:{...defs,plugins:{legend:{display:true,labels:{font:{size:11},color:textColor,boxWidth:10,boxHeight:10}}},scales:{x:{ticks:{color:textColor,font:{size:9},maxRotation:30},grid:{display:false},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}}}}
+});
+
+new Chart(document.getElementById('chartLlamadas'),{
+  type:'bar',
+  data:{
+    labels:['Ps promo 1','TesterPSmrt','HA promo/PS','Cortesía PS','Palcare Smart','TesterPC/Prev'],
+    datasets:[
+      {label:'Recibidas',data:[2507,250,63,52,87,140],backgroundColor:'#1D9E75',borderWidth:0,borderRadius:3},
+      {label:'Emitidas',data:[3742,107,232,51,0,108],backgroundColor:'#0F6E56',borderWidth:0,borderRadius:3}
+    ]
+  },
+  options:{...defs,plugins:{legend:{display:true,labels:{font:{size:11},color:textColor,boxWidth:10,boxHeight:10}}},scales:{x:{ticks:{color:textColor,font:{size:9},maxRotation:30},grid:{display:false},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}}}}
+});
+
+const devices=[
+  {name:'Pulsera',count:208},
+  {name:'Tensiómetro',count:38},
+  {name:'OCR',count:22},
+  {name:'Tensiómetro / Oxímetro',count:12},
+  {name:'Oxímetro / Termómetro',count:9},
+];
+const devColors=['#1D9E75','#378ADD','#534AB7','#EF9F27','#D85A30'];
+const devList=document.getElementById('deviceList');
+devices.forEach((d,i)=>{
+  devList.innerHTML+=`<div class="device-row">
+    <span class="device-name">${d.name}</span>
+    <div style="flex:1"><div class="progress-bar"><div class="progress-fill" style="width:${Math.round(d.count/208*100)}%;background:${devColors[i]}"></div></div></div>
+    <span class="device-count">${d.count}</span>
+  </div>`;
+});
+
+new Chart(document.getElementById('chartPlanes'),{
+  type:'bar',
+  data:{
+    labels:['Ps promo 1','Testers*','Palcare Smart','Cortesía PS','HA promo 1','Dúo','Otros'],
+    datasets:[{label:'Pacientes',data:[171,53,16,6,4,2,8],backgroundColor:['#1D9E75','#378ADD','#534AB7','#EF9F27','#5DCAA5','#D85A30','#888780'],borderWidth:0,borderRadius:4}]
+  },
+  options:{...defs,scales:{x:{ticks:{color:textColor,font:{size:11}},grid:{display:false},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}}}}
+});
+
+const topSOS=[
+  {name:'Gustavo Fodrini',sos:479,caidas:33,nivel:'red'},
+  {name:'Paciente Prueba',sos:318,caidas:9,nivel:'red'},
+  {name:'Jorge Omar del Río',sos:262,caidas:30,nivel:'red'},
+  {name:'Diego Pizzini',sos:260,caidas:21,nivel:'red'},
+  {name:'Fernando Lopez',sos:219,caidas:12,nivel:'amber'},
+  {name:'Jorge Ruben Paredes',sos:132,caidas:9,nivel:'amber'},
+  {name:'Isolina Cecilia Diaz',sos:88,caidas:6,nivel:'amber'},
+  {name:'Alejandra Mera',sos:83,caidas:18,nivel:'amber'},
+];
+const iconColors={red:'#FAECE7',amber:'#FAEEDA'};
+const iconText={red:'#993C1D',amber:'#854F0B'};
+const badgeCls={red:'badge-red',amber:'badge-amber'};
+document.getElementById('alertSOS').innerHTML=topSOS.map(p=>`
+  <div class="alert-item">
+    <div class="alert-icon" style="background:${iconColors[p.nivel]};color:${iconText[p.nivel]}"><i class="ti ti-bell"></i></div>
+    <div><div class="alert-name">${p.name}</div><div class="alert-meta">${p.caidas} detecciones de caída</div></div>
+    <span class="badge ${badgeCls[p.nivel]}">${p.sos} SOS</span>
+  </div>`).join('');
+
+const topCaidas=[
+  {name:'Gustavo Fodrini',sos:479,caidas:58},
+  {name:'Jorge Omar del Río',sos:262,caidas:30},
+  {name:'Luis Oscar Ceijas',sos:81,caidas:29},
+  {name:'Diego Pizzini',sos:260,caidas:21},
+  {name:'Alejandra Mera',sos:83,caidas:18},
+  {name:'Plan TesterHArt 2/PSmrt',sos:63,caidas:35},
+];
+document.getElementById('alertCaidas').innerHTML=topCaidas.map(p=>{
+  const nivel=p.caidas>=30?'red':'amber';
+  return `<div class="alert-item">
+    <div class="alert-icon" style="background:${iconColors[nivel]};color:${iconText[nivel]}"><i class="ti ti-run"></i></div>
+    <div><div class="alert-name">${p.name}</div><div class="alert-meta">${p.sos} activaciones SOS</div></div>
+    <span class="badge ${badgeCls[nivel]}">${p.caidas} caídas</span>
+  </div>`;
+}).join('');
+
+new Chart(document.getElementById('chartBajas'),{
+  type:'bar',
+  data:{
+    labels:['No utilizó el servicio','Otro motivo','Falta de pago','Fallecimiento','Insatisfacción','Problemas técnicos','Razón adm.'],
+    datasets:[{label:'Pacientes',data:[13,11,7,7,7,5,2],backgroundColor:['#D85A30','#888780','#BA7517','#5F5E5A','#993C1D','#378ADD','#B4B2A9'],borderWidth:0,borderRadius:4}]
+  },
+  options:{...defs,indexAxis:'y',scales:{x:{ticks:{color:textColor,font:{size:11}},grid:{color:gridColor},border:{display:false}},y:{ticks:{color:textColor,font:{size:11}},grid:{display:false},border:{display:false}}}}
+});
+</script>
+</body>
+</html>
